@@ -1,0 +1,32 @@
+CONCLUSIONES
+
+Se implemento una solucion de automatizacion en Java con Maven, Selenium WebDriver,
+Cucumber y Karate, cubriendo tanto una prueba E2E como validaciones de API.
+
+Para el ejercicio E2E se eligio SauceDemo por ser la opcion mas conveniente:
+incluye autenticacion, seleccion de productos, carrito, checkout y una confirmacion
+final verificable. El uso de Page Object Model permite separar la logica de la UI
+de los pasos de negocio, haciendo el proyecto mas mantenible y facil de ampliar.
+
+El archivo de utilidades centraliza esperas explicitas y acciones comunes, evitando
+duplicacion de codigo y reduciendo la probabilidad de fallos por sincronizacion.
+La administracion del navegador se realiza con WebDriverManager, por lo que no es
+necesario descargar drivers manualmente. La configuracion permite alternar entre
+Chrome, Edge, Safari y Firefox, activar modo headless donde el navegador lo soporte,
+y sobrescribir valores por properties o variables de entorno.
+
+Para el ejercicio de API se selecciono PetStore - Opcion 3, implementando con Karate
+un flujo CRUD de usuario: crear usuario, consultar el usuario creado, actualizar
+nombre y correo, consultar el usuario actualizado y eliminarlo. Karate permite
+identificar entradas, salidas, variables y validaciones en un formato BDD claro.
+
+Hallazgos:
+- SauceDemo permite construir un flujo de compra completo y reproducible.
+- Las esperas explicitas son clave para evitar pruebas fragiles.
+- Karate deja la capa API mas legible al expresar request, response y assertions en
+  lenguaje BDD dentro de un archivo feature.
+- Separar runners por tipo de prueba facilita ejecutar la suite completa o solo una
+  parte del proyecto cuando sea necesario.
+
+La solucion queda lista para publicarse en un repositorio publico de GitHub y para
+entregarse comprimida en formato ZIP.
